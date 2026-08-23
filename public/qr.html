@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Food Trucks — QR codes de démo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--violet:#5a2ea6;--violet-2:#3a1d6e;--gold:#f5b300;--cream:#f6efdd;--ink:#20153a;--muted:#6a5f7e;--line:#e7dec9;--paper:#fff;
+    --ui:'Poppins',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:var(--ui);color:var(--ink);background:
+     repeating-conic-gradient(#00000008 0% 25%, transparent 0% 50%) 0 0/28px 28px, var(--cream);padding:24px 16px 60px;line-height:1.5}
+  .page{max-width:1000px;margin:0 auto}
+  .head{text-align:center;margin-bottom:20px}
+  .head .w{font-weight:800;letter-spacing:.02em;font-size:28px;color:var(--violet-2)}
+  .head .s{color:var(--violet);font-weight:700}
+  .ipbar{background:var(--violet-2);color:#fff;border-radius:14px;padding:12px 16px;text-align:center;margin-bottom:22px;font-size:14px}
+  .ipbar b{color:var(--gold)}
+  .cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+  @media(max-width:800px){.cards{grid-template-columns:1fr}}
+  .card{background:var(--paper);border:3px solid var(--ink);border-radius:20px;padding:20px;text-align:center;box-shadow:6px 6px 0 var(--violet-2)}
+  .role{display:inline-block;font-size:11px;text-transform:uppercase;letter-spacing:.1em;font-weight:800;padding:5px 12px;border-radius:999px;margin-bottom:10px;color:#fff}
+  .card.a .role{background:var(--violet)} .card.b .role{background:var(--gold);color:#3a2a00} .card.c .role{background:var(--ink)}
+  .card h2{font-weight:800;margin:0 0 4px;font-size:19px}
+  .card p{color:var(--muted);font-size:12.5px;margin:0 0 14px;min-height:52px}
+  .card img{width:100%;max-width:230px;height:auto;border-radius:12px;border:2px solid var(--line)}
+  .card .url{margin-top:10px;font-size:11px;color:var(--muted);word-break:break-all}
+  .how{background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:18px 20px;margin-top:22px}
+  .how h3{margin:0 0 10px;font-size:17px}
+  .how ol{margin:0;padding-left:20px;font-size:13.5px}.how li{margin-bottom:6px}
+  .mq{text-align:center;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:22px}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="head"><div class="w">🚚 Food Trucks — Démo</div><div class="s">avec Le 100% Maison · Mérignac</div></div>
+  <div class="ipbar" id="ipbar">…</div>
+  <div class="cards">
+    <div class="card a"><span class="role">1 · Découverte</span><h2>La Carte</h2>
+      <p>L'utilisateur ne sait pas où aller : il voit les food trucks sur la carte et en choisit un.</p>
+      <img id="imgCarte" src="/qr/qr-carte.png" alt="QR carte"><div class="url" id="urlCarte">…</div></div>
+    <div class="card b"><span class="role">2 · Commande</span><h2>Menu Le 100</h2>
+      <p>Comme si on scannait le QR du camion : menu, précommande, paiement, retrait sans attente.</p>
+      <img id="imgLe100" src="/qr/qr-le100.png" alt="QR menu Le 100"><div class="url" id="urlLe100">…</div></div>
+    <div class="card c"><span class="role">3 · Camion</span><h2>Écran Food Truck</h2>
+      <p>Côté vendeur : les commandes arrivent en direct, à préparer et passer en « prêt à retirer ».</p>
+      <img id="imgCuisine" src="/qr/qr-cuisine.png" alt="QR cuisine"><div class="url" id="urlCuisine">…</div></div>
+  </div>
+  <div class="how"><h3>Tester en 1 minute</h3><ol>
+    <li>Sur un <b>iPad</b> : scanne le QR <b>Écran Food Truck</b> → pose-le, c'est le poste du camion.</li>
+    <li>Sur ton <b>iPhone</b> : scanne <b>La Carte</b> → choisis « Le 100 » → tu arrives sur le menu (ou scanne directement le QR <b>Menu Le 100</b>).</li>
+    <li>Compose ta commande, paie (démo), envoie → elle apparaît <b>en direct</b> sur l'écran du camion.</li>
+    <li>Côté camion : « Je prépare » → « Prêt à retirer » → le client est prévenu.</li>
+  </ol></div>
+  <div class="mq">Maquette de démonstration — photos & menu Le 100% Maison</div>
+</div>
+<script>
+let last=null;
+function load(){ fetch('/qr/info.json?t='+Date.now()).then(r=>r.json()).then(j=>{
+  var host=j.base.replace(/^https?:\/\//,''); var temp=/trycloudflare\.com/i.test(j.base);
+  document.getElementById('ipbar').innerHTML = j.public
+    ? (temp ? '🌍 Lien <b>public temporaire</b> — accessible <b>de partout</b>. Garde le PC allumé & la fenêtre ouverte.'
+            : '🌍 Lien <b>permanent</b> — accessible <b>de partout</b>, 24h/24.')
+    : '⏳ Préparation du lien public… — ou même Wi-Fi : <b>'+host+'</b>';
+  document.getElementById('urlCarte').textContent=j.carte||j.base+'/';
+  document.getElementById('urlLe100').textContent=j.le100||j.base+'/le100';
+  document.getElementById('urlCuisine').textContent=j.cuisine||j.base+'/cuisine';
+  if(j.base!==last){ last=j.base; var t=Date.now();
+    document.getElementById('imgCarte').src='/qr/qr-carte.png?t='+t;
+    document.getElementById('imgLe100').src='/qr/qr-le100.png?t='+t;
+    document.getElementById('imgCuisine').src='/qr/qr-cuisine.png?t='+t; }
+}).catch(()=>{}); }
+load(); setInterval(load,3000);
+</script>
+</body>
+</html>

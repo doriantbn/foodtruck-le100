@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#140d20">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Le 100 Camion">
+<title>Le 100 — Écran Camion</title>
+<link rel="icon" href="/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#140d20;--bg-2:#1e1531;--panel:#271b3f;--panel-2:#1c1330;--line:#3a2b57;--line-2:#4c3a70;
+    --ink:#f3ecff;--muted:#a394c4;--dim:#7a6a9c;--gold:#f5b300;--violet:#8a5cf6;--green:#37cc85;--coral:#ff7a5c;--red:#ff5d6c;
+    --ui:'Poppins',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;--safe-t:env(safe-area-inset-top,0px)}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%}
+  body{font-family:var(--ui);background:radial-gradient(1000px 500px at 12% -10%,rgba(138,92,246,.14),transparent 60%),radial-gradient(900px 460px at 100% 0,rgba(245,179,0,.08),transparent 55%),var(--bg);color:var(--ink);height:100%;display:flex;flex-direction:column;overflow:hidden;-webkit-font-smoothing:antialiased}
+  header{flex:0 0 auto;padding:calc(var(--safe-t) + 10px) 16px 10px;border-bottom:1px solid var(--line);background:rgba(20,13,32,.7);backdrop-filter:blur(8px)}
+  .h-top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:11px}
+  .brand img{width:38px;height:38px;border-radius:50%;border:2px solid var(--gold)}
+  .brand .w{font-weight:900;font-size:18px;letter-spacing:.01em}
+  .brand .s{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:800}
+  .h-right{display:flex;align-items:center;gap:10px}
+  .clock{font-variant-numeric:tabular-nums;font-weight:800;font-size:16px}
+  .live{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted);font-weight:700}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}.dot.off{background:var(--red);animation:none}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(55,204,133,.5)}70%{box-shadow:0 0 0 8px rgba(55,204,133,0)}100%{box-shadow:0 0 0 0 rgba(55,204,133,0)}}
+  .sound{border:1px solid var(--line-2);background:var(--panel);color:var(--ink);font-family:var(--ui);font-weight:700;font-size:12px;padding:8px 12px;border-radius:10px;cursor:pointer;display:flex;align-items:center;gap:7px}
+  .sound.on{border-color:var(--gold);color:var(--gold)}
+  .stats{display:flex;gap:10px;margin-top:11px;overflow-x:auto;scrollbar-width:none}.stats::-webkit-scrollbar{display:none}
+  .stat{flex:0 0 auto;background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:8px 14px;min-width:108px}
+  .stat .k{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);font-weight:800}
+  .stat .v{font-size:20px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.1}.stat .v small{font-size:12px;color:var(--muted)}
+  .stat.a .v{color:var(--coral)}.stat.b .v{color:var(--violet)}.stat.c .v{color:var(--green)}.stat.d .v{color:var(--gold)}
+
+  .board{flex:1;display:flex;gap:14px;padding:14px 16px 18px;overflow-x:auto;overflow-y:hidden}
+  .col{flex:1 1 0;min-width:280px;display:flex;flex-direction:column;background:linear-gradient(180deg,var(--bg-2),rgba(30,21,49,.35));border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .col-h{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--line);font-weight:800}
+  .col-h .l{display:flex;align-items:center;gap:9px;font-size:14px}.col-h .bul{width:10px;height:10px;border-radius:50%}
+  .col-h .n{background:var(--panel);border:1px solid var(--line-2);color:var(--muted);font-size:12px;font-weight:900;padding:2px 9px;border-radius:999px;min-width:26px;text-align:center}
+  .col.nouveau .bul{background:var(--coral)}.col.nouveau .col-h{color:var(--coral)}
+  .col.prepa .bul{background:var(--violet)}.col.prepa .col-h{color:var(--violet)}
+  .col.pret .bul{background:var(--green)}.col.pret .col-h{color:var(--green)}
+  .col-b{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:12px}
+  .col-empty{color:var(--dim);text-align:center;font-size:12.5px;padding:26px 8px;font-weight:600}
+
+  .ticket{background:var(--panel);border:1px solid var(--line-2);border-radius:14px;overflow:hidden;box-shadow:0 12px 24px -18px rgba(0,0,0,.8)}
+  .ticket.fresh{animation:flash 1.3s ease-out 3}
+  @keyframes flash{0%,100%{box-shadow:0 0 0 0 rgba(255,122,92,0)}40%{box-shadow:0 0 0 3px rgba(255,122,92,.7)}}
+  .t-h{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-bottom:1px solid var(--line);gap:8px}
+  .t-id{display:flex;align-items:center;gap:9px;min-width:0}
+  .t-num{font-weight:900;font-size:15px;background:var(--bg);border:1px solid var(--line-2);padding:2px 9px;border-radius:8px;color:var(--gold)}
+  .t-name{font-weight:800;font-size:13.5px;white-space:nowrap}
+  .paid{font-size:9.5px;font-weight:900;text-transform:uppercase;background:rgba(55,204,133,.16);color:var(--green);padding:2px 7px;border-radius:6px}
+  .t-timer{font-variant-numeric:tabular-nums;font-weight:900;font-size:13px;padding:3px 9px;border-radius:8px;background:rgba(55,204,133,.14);color:var(--green);white-space:nowrap}
+  .t-timer.warn{background:rgba(245,179,0,.16);color:var(--gold)}.t-timer.late{background:rgba(255,93,108,.16);color:var(--red);animation:blink 1.1s step-start infinite}
+  @keyframes blink{50%{opacity:.5}}
+  .t-b{padding:9px 12px}
+  .li{display:flex;gap:9px;padding:5px 0;align-items:flex-start}
+  .li .q{flex:0 0 auto;min-width:26px;height:26px;border-radius:7px;background:var(--violet);color:#fff;font-weight:900;font-size:13px;display:grid;place-items:center}
+  .li .m{flex:1;min-width:0}.li .m .n{font-weight:700;font-size:14px;line-height:1.2}.li .m .o{font-size:11.5px;color:var(--muted);margin-top:1px}.li .m .o .rm{color:var(--red)}
+  .t-note{margin:6px 12px 0;background:rgba(245,179,0,.1);border:1px solid rgba(245,179,0,.3);border-radius:9px;padding:7px 10px;font-size:12px;color:var(--gold);display:flex;gap:7px}
+  .t-note svg{width:15px;height:15px;flex:0 0 auto;margin-top:1px}
+  .t-f{padding:10px 12px 12px;display:flex;gap:8px}
+  .act{flex:1;border:0;cursor:pointer;font-family:var(--ui);font-weight:800;font-size:13.5px;padding:11px;border-radius:11px;display:flex;align-items:center;justify-content:center;gap:7px}
+  .act svg{width:16px;height:16px}
+  .act.start{background:linear-gradient(120deg,var(--violet),#6d3fd6);color:#fff}
+  .act.ready{background:linear-gradient(120deg,var(--green),#25a86a);color:#04231a}
+  .act.done{background:linear-gradient(120deg,var(--gold),#e0a300);color:#2a1e00}
+  .act.back{flex:0 0 auto;background:transparent;border:1px solid var(--line-2);color:var(--muted);padding:11px 12px}
+  .act:active{transform:translateY(1px)}
+  .banner{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:var(--panel);border:1px solid var(--gold);color:var(--gold);padding:10px 16px;border-radius:12px;font-weight:800;font-size:13px;box-shadow:0 14px 30px -12px rgba(0,0,0,.7);display:flex;align-items:center;gap:9px;opacity:0;pointer-events:none;transition:.3s;z-index:20}
+  .banner.show{opacity:1}.banner svg{width:17px;height:17px}
+</style>
+</head>
+<body>
+<header>
+  <div class="h-top">
+    <div class="brand"><img src="/img/logo.png" alt="Le 100"><div><div class="w">LE 100</div><div class="s">Écran camion · retrait</div></div></div>
+    <div class="h-right">
+      <button class="sound" id="soundBtn" onclick="toggleSound()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg><span id="soundLbl">Activer le son</span></button>
+      <div class="live"><span class="dot" id="dot"></span><span id="liveTxt">en direct</span></div>
+      <div class="clock" id="clock">--:--</div>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat a"><div class="k">Commandes / service</div><div class="v" id="stOrders">0</div></div>
+    <div class="stat b"><div class="k">En préparation</div><div class="v" id="stPrep">0</div></div>
+    <div class="stat c"><div class="k">Prêtes à retirer</div><div class="v" id="stReady">0</div></div>
+    <div class="stat d"><div class="k">CA du service</div><div class="v" id="stCA">0<small> €</small></div></div>
+    <div class="stat"><div class="k">Attente estimée</div><div class="v" id="stEta">—</div></div>
+  </div>
+</header>
+
+<div class="board">
+  <div class="col nouveau"><div class="col-h"><span class="l"><span class="bul"></span>Nouvelles</span><span class="n" id="nNouveau">0</span></div><div class="col-b" id="colNouveau"></div></div>
+  <div class="col prepa"><div class="col-h"><span class="l"><span class="bul"></span>En préparation</span><span class="n" id="nPrepa">0</span></div><div class="col-b" id="colPrepa"></div></div>
+  <div class="col pret"><div class="col-h"><span class="l"><span class="bul"></span>Prêtes à retirer</span><span class="n" id="nPret">0</span></div><div class="col-b" id="colPret"></div></div>
+</div>
+
+<div class="banner" id="banner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span id="bannerTxt">Nouvelle commande !</span></div>
+
+<script>
+let orders=[],timeOffset=0,seen=new Set(),soundOn=false,audio=null,online=true,serverEta=15;
+const $=id=>document.getElementById(id);
+const COLS={nouveau:'colNouveau',prepa:'colPrepa',pret:'colPret'};
+setInterval(()=>$('clock').textContent=new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}),1000);
+function toggleSound(){soundOn=!soundOn;$('soundBtn').classList.toggle('on',soundOn);$('soundLbl').textContent=soundOn?'Son activé':'Activer le son';if(soundOn){try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume();beep();}catch(e){}}}
+function beep(){if(!soundOn||!audio)return;const t=audio.currentTime;[0,.16].forEach((off,i)=>{const o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.value=i?1180:820;o.connect(g);g.connect(audio.destination);g.gain.setValueAtTime(0,t+off);g.gain.linearRampToValueAtTime(.5,t+off+.02);g.gain.exponentialRampToValueAtTime(.001,t+off+.16);o.start(t+off);o.stop(t+off+.18);});}
+
+async function poll(){
+  try{const r=await fetch('/api/orders',{cache:'no-store'});const j=await r.json();timeOffset=j.now-Date.now();serverEta=j.eta;
+    const fresh=[];j.orders.forEach(o=>{if(o.status==='nouveau'&&!seen.has(o.id))fresh.push(o);seen.add(o.id);});orders=j.orders;setOnline(true);
+    if(fresh.length){beep();showBanner(fresh);}render(fresh.map(o=>o.id));
+  }catch(e){setOnline(false);}
+}
+function setOnline(ok){if(ok!==online){online=ok;$('dot').classList.toggle('off',!ok);$('liveTxt').textContent=ok?'en direct':'reconnexion…';}}
+let bT;function showBanner(fresh){$('bannerTxt').textContent=fresh.length>1?fresh.length+' nouvelles commandes !':'Nouvelle commande — '+(fresh[0].name||'');$('banner').classList.add('show');clearTimeout(bT);bT=setTimeout(()=>$('banner').classList.remove('show'),3200);}
+function secs(o){return Math.max(0,Math.floor((Date.now()+timeOffset-o.createdAt)/1000));}
+function tTxt(o){const s=secs(o),m=Math.floor(s/60);return m<1?s+'s':m+' min';}
+
+function render(freshIds=[]){
+  const active=orders.filter(o=>o.status!=='retire');
+  $('stOrders').textContent=active.length;
+  $('stPrep').textContent=active.filter(o=>o.status==='prepa').length;
+  $('stReady').textContent=active.filter(o=>o.status==='pret').length;
+  $('stCA').innerHTML=orders.reduce((a,o)=>a+(o.total||0),0).toFixed(0)+'<small> €</small>';
+  $('stEta').textContent='~'+serverEta+' min';
+  ['nouveau','prepa','pret'].forEach(st=>{
+    const list=active.filter(o=>o.status===st).sort((a,b)=>a.createdAt-b.createdAt);const el=$(COLS[st]);
+    $({nouveau:'nNouveau',prepa:'nPrepa',pret:'nPret'}[st]).textContent=list.length;
+    el.innerHTML=list.length?list.map(o=>ticket(o,st,freshIds.includes(o.id))).join(''):'<div class="col-empty">Aucune commande</div>';
+  });
+}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function ticket(o,st,fresh){
+  const items=o.items.map(i=>`<div class="li"><span class="q">${i.qty}×</span><div class="m"><div class="n">${esc(i.name)}</div>${i.opts&&i.opts.length?`<div class="o">${i.opts.map(x=>String(x).startsWith('❌')?`<span class="rm">${esc(x)}</span>`:esc(x)).join(' · ')}</div>`:''}</div></div>`).join('');
+  const note=o.note?`<div class="t-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><span>${esc(o.note)}</span></div>`:'';
+  let foot='';
+  if(st==='nouveau')foot=`<button class="act start" onclick="setStatus(${o.id},'prepa')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3l14 9-14 9z"/></svg>Je prépare</button>`;
+  else if(st==='prepa')foot=`<button class="act back" onclick="setStatus(${o.id},'nouveau')">↩</button><button class="act ready" onclick="setStatus(${o.id},'pret')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 13l4 4L19 7"/></svg>Prêt à retirer</button>`;
+  else foot=`<button class="act back" onclick="setStatus(${o.id},'prepa')">↩</button><button class="act done" onclick="setStatus(${o.id},'retire')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Remis</button>`;
+  return `<div class="ticket ${fresh?'fresh':''}">
+    <div class="t-h"><div class="t-id"><span class="t-num">${esc(o.number)}</span><span class="t-name">${esc(o.name||'')}</span>${o.paid?'<span class="paid">💳 payé</span>':''}</div>
+      <span class="t-timer" data-t="${o.createdAt}">${tTxt(o)}</span></div>
+    <div class="t-b">${items}</div>${note}<div class="t-f">${foot}</div></div>`;
+}
+async function setStatus(id,status){const o=orders.find(x=>x.id===id);if(o){o.status=status;o.updatedAt=Date.now()+timeOffset;render();}
+  try{await fetch(`/api/orders/${id}/status`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({status})});}catch(e){}poll();}
+setInterval(()=>{document.querySelectorAll('.t-timer').forEach(el=>{const c=+el.dataset.t,s=Math.max(0,Math.floor((Date.now()+timeOffset-c)/1000)),m=Math.floor(s/60);el.textContent=m<1?s+'s':m+' min';el.classList.toggle('warn',m>=6&&m<12);el.classList.toggle('late',m>=12);});},1000);
+poll();setInterval(poll,1600);
+</script>
+</body>
+</html>

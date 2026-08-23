@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#5a2ea6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Le 100">
+<title>Le 100% Maison — Commander</title>
+<link rel="icon" href="/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1c1330;--cream:#f6efdd;--paper:#fffdf6;--violet:#5a2ea6;--violet-2:#3a1d6e;--gold:#f5b300;
+    --magenta:#e14b8a;--green:#3bb273;--blue:#3aa0e0;--coral:#ff6a3d;--muted:#7a7091;--line:#e7dec9;
+    --ok:#1faa6b;--sh:0 14px 30px -16px rgba(28,19,48,.5);--sh-sm:0 4px 12px -6px rgba(28,19,48,.4);
+    --ui:'Poppins',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;
+    --r:18px;--safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px)}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0}
+  body{font-family:var(--ui);color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased;line-height:1.44;overflow-x:hidden}
+  img{display:block;max-width:100%}
+  .wrap{max-width:820px;margin:0 auto;background:var(--cream);min-height:100vh;position:relative}
+  .checker{height:16px;background:conic-gradient(#1c1330 90deg,#fff 0 180deg,#1c1330 0 270deg,#fff 0) 0 0/16px 16px}
+
+  /* header */
+  header{background:var(--cream);padding:14px 16px 12px;text-align:center;position:relative}
+  .logo{width:82px;height:82px;border-radius:50%;margin:0 auto;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--gold);object-fit:cover;background:var(--violet)}
+  .title{font-weight:900;font-size:26px;letter-spacing:-.01em;margin:9px 0 0;line-height:1}
+  .title b{color:var(--violet)}
+  .slog{color:var(--muted);font-size:12.5px;margin-top:3px;font-weight:600}
+  .info{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:11px}
+  .pill{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;background:var(--paper);border:2px solid var(--ink);border-radius:999px;padding:6px 12px}
+  .pill.open{background:var(--green);color:#fff;border-color:var(--green)}
+  .pill.wait{background:var(--gold);color:#3a2a00;border-color:var(--gold)}
+  .backmap{position:absolute;left:14px;top:calc(var(--safe-t) + 14px);background:var(--paper);border:2px solid var(--ink);border-radius:10px;width:36px;height:36px;display:grid;place-items:center;text-decoration:none;color:var(--ink);box-shadow:2px 2px 0 var(--ink)}
+  .backmap svg{width:18px;height:18px}
+
+  .retrait{margin:8px 16px 0;background:var(--violet);color:#fff;border-radius:14px;padding:11px 14px;display:flex;gap:11px;align-items:center;box-shadow:var(--sh-sm)}
+  .retrait .ic{font-size:22px}
+  .retrait b{font-size:13.5px} .retrait small{display:block;opacity:.85;font-size:11.5px}
+
+  /* categories */
+  nav{position:sticky;top:0;z-index:40;background:linear-gradient(180deg,var(--cream) 74%,transparent);padding:12px 0 8px;margin-top:10px}
+  .cats{display:flex;gap:8px;overflow-x:auto;padding:2px 16px;scrollbar-width:none}
+  .cats::-webkit-scrollbar{display:none}
+  .cat{flex:0 0 auto;border:2px solid var(--ink);background:var(--paper);color:var(--ink);padding:8px 15px;border-radius:999px;font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap}
+  .cat.on{background:var(--violet);color:#fff;border-color:var(--violet)}
+
+  main{padding:4px 16px 150px}
+  section{scroll-margin-top:64px;margin-top:22px}
+  .sec-h{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+  .sec-h h2{font-weight:900;font-size:22px;margin:0;text-transform:uppercase;letter-spacing:.01em}
+  .sec-h .ln{flex:1;height:3px;background:repeating-linear-gradient(90deg,var(--ink) 0 8px,transparent 0 14px);opacity:.25}
+  .sec-h small{color:var(--muted);font-weight:700;font-size:11px}
+
+  .item{display:flex;gap:12px;background:var(--paper);border:2px solid var(--ink);border-radius:var(--r);padding:10px;margin-bottom:13px;box-shadow:4px 4px 0 var(--violet);position:relative}
+  .item .ph{width:96px;height:96px;flex:0 0 auto;border-radius:12px;object-fit:cover;border:2px solid var(--ink);background:#eee}
+  .info2{flex:1;min-width:0;display:flex;flex-direction:column}
+  .nm{font-weight:800;font-size:16px;line-height:1.12;display:flex;gap:6px;align-items:flex-start;flex-wrap:wrap}
+  .tagx{font-size:9.5px;font-weight:900;text-transform:uppercase;letter-spacing:.03em;padding:2px 7px;border-radius:6px;color:#fff;white-space:nowrap}
+  .tagx.best{background:var(--magenta)} .tagx.new{background:var(--green)} .tagx.lim{background:var(--coral)} .tagx.chef{background:var(--blue)}
+  .dsc{color:var(--muted);font-size:12px;margin:4px 0 8px;line-height:1.35}
+  .prow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto}
+  .price{font-weight:900;font-size:17px}
+  .price small{font-weight:700;font-size:11px;color:var(--muted)}
+  .add{border:2px solid var(--ink);cursor:pointer;height:38px;padding:0 12px;border-radius:11px;background:var(--gold);color:#2a1e00;font-family:var(--ui);font-weight:800;font-size:13px;display:flex;align-items:center;gap:6px;box-shadow:2px 2px 0 var(--ink)}
+  .add:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}
+  .add svg{width:16px;height:16px}
+  .qty{display:flex;align-items:center;border:2px solid var(--ink);border-radius:11px;overflow:hidden;box-shadow:2px 2px 0 var(--ink)}
+  .qty button{border:0;background:var(--violet);color:#fff;width:32px;height:34px;font-size:19px;cursor:pointer;font-family:var(--ui)}
+  .qty span{min-width:26px;text-align:center;font-weight:900;font-size:14px;background:var(--paper)}
+
+  /* order bar */
+  .obar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;justify-content:center;padding:0 12px calc(12px + var(--safe-b));pointer-events:none;transform:translateY(150%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+  .obar.show{transform:translateY(0)}
+  .obar-in{pointer-events:auto;width:100%;max-width:796px;background:var(--violet);color:#fff;border:2px solid var(--ink);border-radius:16px;padding:11px 14px;box-shadow:5px 5px 0 var(--ink);display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer}
+  .obar-in .c{background:var(--gold);color:#2a1e00;min-width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font-weight:900;padding:0 7px}
+  .obar-in .l{display:flex;align-items:center;gap:11px}
+  .obar-in small{display:block;font-size:10.5px;opacity:.85;font-weight:700}
+  .obar-in b{font-size:13.5px}
+  .obar-in .tot{font-weight:900;font-size:18px}
+
+  /* sheets */
+  .scrim{position:fixed;inset:0;background:rgba(20,12,40,.55);backdrop-filter:blur(2px);z-index:70;opacity:0;pointer-events:none;transition:.3s}
+  .scrim.show{opacity:1;pointer-events:auto}
+  .sheet{position:fixed;left:0;right:0;bottom:0;z-index:80;background:var(--cream);border-radius:22px 22px 0 0;max-width:820px;margin:0 auto;transform:translateY(101%);transition:transform .4s cubic-bezier(.2,.85,.25,1);max-height:93vh;display:flex;flex-direction:column;box-shadow:0 -18px 50px -20px rgba(0,0,0,.5);border-top:3px solid var(--ink)}
+  .sheet.show{transform:translateY(0)}
+  .grip{width:44px;height:5px;border-radius:9px;background:var(--line);margin:9px auto 2px}
+  .sh-h{padding:6px 18px 12px;display:flex;align-items:center;justify-content:space-between;border-bottom:2px dashed var(--line)}
+  .sh-h h3{font-weight:900;font-size:19px;margin:0}
+  .x{border:2px solid var(--ink);background:var(--paper);width:34px;height:34px;border-radius:9px;font-size:16px;cursor:pointer;color:var(--ink);box-shadow:2px 2px 0 var(--ink)}
+  .sh-b{padding:14px 18px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+  .sh-f{padding:12px 18px calc(16px + var(--safe-b));border-top:2px dashed var(--line);background:var(--paper)}
+
+  .item-hero{width:calc(100% + 36px);margin:-14px -18px 14px;height:180px;object-fit:cover;border-bottom:3px solid var(--ink)}
+  .og{margin-bottom:16px}
+  .og h4{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--violet);margin:0 0 8px;font-weight:900}
+  .og .req{color:var(--muted);font-weight:700;text-transform:none;letter-spacing:0}
+  .opt{display:flex;align-items:center;gap:11px;padding:12px 13px;border:2px solid var(--line);border-radius:12px;margin-bottom:8px;cursor:pointer;background:var(--paper);font-size:14px;font-weight:600}
+  .opt.sel{border-color:var(--violet);background:#f2ecfb}
+  .opt .mk{width:20px;height:20px;border-radius:50%;border:2px solid var(--line);flex:0 0 auto;display:grid;place-items:center}
+  .opt.sel .mk{border-color:var(--violet)} .opt.sel .mk::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--violet)}
+  .opt .mk.sq{border-radius:6px;color:#fff;font-size:13px} .opt.sel .mk.sq{background:var(--violet)}
+  .opt .lbl{flex:1} .opt .xt{color:var(--muted);font-size:12.5px;font-weight:800}
+  .opt.strike .lbl{text-decoration:line-through;color:var(--muted)}
+
+  .cl{display:flex;gap:12px;align-items:center;padding:11px 0;border-bottom:2px dashed var(--line)}
+  .cl img{width:52px;height:52px;border-radius:11px;object-fit:cover;border:2px solid var(--ink);flex:0 0 auto}
+  .cl .i{flex:1;min-width:0} .cl .i .n{font-weight:800;font-size:14px} .cl .i .o{font-size:11px;color:var(--muted)} .cl .i .p{font-size:12.5px;color:var(--violet);font-weight:800;margin-top:1px}
+  .empty{text-align:center;color:var(--muted);padding:36px 10px;font-weight:600}
+  .empty .big{font-size:46px}
+
+  .sum{display:flex;justify-content:space-between;font-size:13px;margin:4px 0;color:var(--muted);font-weight:600}
+  .sum.t{color:var(--ink);font-weight:900;font-size:18px;margin-top:8px;padding-top:9px;border-top:2px solid var(--line)}
+  .note{width:100%;border:2px solid var(--line);border-radius:12px;padding:10px 12px;font-family:var(--ui);font-size:13px;background:var(--paper);color:var(--ink);margin:10px 0 12px;resize:none}
+  .btn{width:100%;border:2px solid var(--ink);cursor:pointer;padding:15px;border-radius:14px;font-family:var(--ui);font-weight:900;font-size:15px;box-shadow:4px 4px 0 var(--ink);display:flex;align-items:center;justify-content:center;gap:9px}
+  .btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+  .btn.violet{background:var(--violet);color:#fff} .btn.gold{background:var(--gold);color:#2a1e00} .btn.ink{background:var(--ink);color:#fff}
+  .btn[disabled]{opacity:.6}
+
+  /* payment */
+  .payrow{display:flex;align-items:center;gap:12px;border:2px solid var(--violet);background:#f2ecfb;border-radius:12px;padding:12px 13px;margin:6px 0 12px}
+  .payrow .cc{width:44px;height:30px;border-radius:6px;background:linear-gradient(120deg,#3a1d6e,#5a2ea6);display:grid;place-items:center;color:#fff;font-weight:800;font-size:10px;flex:0 0 auto}
+  .payrow .m{flex:1} .payrow .m b{font-size:14px} .payrow .m small{display:block;color:var(--muted);font-size:11.5px}
+  .payrow .ok{color:var(--violet);font-weight:900;font-size:18px}
+  .pay-sum{display:flex;justify-content:space-between;font-weight:900;font-size:20px;margin:2px 0 6px}
+  .pay-info{color:var(--muted);font-size:12.5px;margin:0 0 16px;font-weight:600}
+  .pay-lbl{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--violet);font-weight:900;margin:0 0 8px}
+  .pay-or{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;margin:16px 0}
+  .pay-or::before,.pay-or::after{content:"";flex:1;height:2px;background:var(--line)}
+  .express{display:flex;gap:10px}
+  .xpay{flex:1;border:2px solid var(--ink);cursor:pointer;height:52px;border-radius:13px;font-family:var(--ui);font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:3px 3px 0 var(--ink)}
+  .xpay:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+  .xpay.apple{background:#000;color:#fff} .xpay.gpay{background:#fff;color:#3c4043}
+  .xpay svg{width:19px;height:19px}
+  .demo{font-size:11px;color:var(--muted);text-align:center;margin-top:10px}
+
+  .confirm{text-align:center;padding:20px 18px 6px}
+  .confirm .ck{width:78px;height:78px;margin:0 auto 12px;border-radius:50%;background:var(--green);border:3px solid var(--ink);display:grid;place-items:center;box-shadow:4px 4px 0 var(--ink);animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
+  @keyframes pop{0%{transform:scale(.4)}100%{transform:scale(1)}}
+  .confirm .ck svg{width:40px;height:40px}
+  .confirm h3{font-weight:900;font-size:23px;margin:0 0 4px}
+  .confirm p{color:var(--muted);font-size:13.5px;margin:0 0 4px;font-weight:600}
+  .onum{display:inline-block;font-weight:900;background:var(--violet);color:#fff;border:2px solid var(--ink);padding:6px 16px;border-radius:12px;margin:10px 0;font-size:18px;box-shadow:3px 3px 0 var(--ink)}
+  .eta{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--coral);font-weight:900;font-size:15px;margin-bottom:14px}
+  .steps{display:flex;justify-content:space-between;gap:6px;margin:14px 4px 6px}
+  .step{flex:1;text-align:center;font-size:10.5px;font-weight:700;color:var(--muted)}
+  .step .d{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);margin:0 auto 5px;display:grid;place-items:center;background:var(--paper)}
+  .step.on .d{background:var(--violet);border-color:var(--violet);color:#fff}
+  .step.on{color:var(--ink)}
+
+  .toast{position:fixed;left:50%;bottom:calc(94px + var(--safe-b));transform:translateX(-50%) translateY(20px);z-index:90;background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-size:13px;font-weight:700;box-shadow:var(--sh);opacity:0;pointer-events:none;transition:.3s;max-width:88%;text-align:center}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .fly{position:fixed;z-index:95;pointer-events:none;width:26px;height:26px;border-radius:50%;background:var(--gold);color:#2a1e00;display:grid;place-items:center;font-weight:900;border:2px solid var(--ink);transition:transform .55s cubic-bezier(.5,-.3,.7,1),opacity .55s}
+
+  footer{padding:20px 18px calc(28px + var(--safe-b));text-align:center;color:var(--muted);font-size:10.5px;font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="checker"></div>
+  <header>
+    <a class="backmap" href="/" title="Carte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 18l-6-6 6-6"/></svg></a>
+    <img class="logo" src="/img/logo.png" alt="Le 100">
+    <h1 class="title">LE <b>100%</b> MAISON</h1>
+    <div class="slog">Foodtruck Le100% · des saveurs qu'on ne retrouve nulle part ailleurs</div>
+    <div class="info">
+      <span class="pill open">● Ouvert · 12h–14h</span>
+      <span class="pill wait" id="waitPill">⏱ ~15 min</span>
+      <span class="pill">📍 Mérignac</span>
+    </div>
+  </header>
+  <div class="retrait">
+    <span class="ic">🛍️</span>
+    <div><b>Précommande &amp; retrait sans attente</b><small>1 Av. Marcel Dassault, Mérignac · tu paies, tu passes récupérer, zéro file d'attente</small></div>
+  </div>
+
+  <nav><div class="cats" id="cats"></div></nav>
+  <main id="menu"></main>
+  <footer>Maquette de démonstration · menu &amp; photos Le 100% Maison — non affilié à une plateforme officielle</footer>
+</div>
+
+<div class="obar" id="obar" onclick="openCart()"><div class="obar-in">
+  <div class="l"><div class="c" id="obC">0</div><div><small>Voir ma commande</small><b id="obN">0 article</b></div></div>
+  <div class="tot" id="obT">0,00 €</div>
+</div></div>
+
+<div class="scrim" id="scrim" onclick="closeAll()"></div>
+
+<div class="sheet" id="itemSheet"><div class="grip"></div>
+  <div class="sh-h"><h3 id="isT">—</h3><button class="x" onclick="closeAll()">✕</button></div>
+  <div class="sh-b" id="isB"></div>
+  <div class="sh-f"><button class="btn violet" onclick="confirmOpts()">Ajouter · <span id="isP">0,00 €</span></button></div>
+</div>
+
+<div class="sheet" id="cartSheet"><div class="grip"></div>
+  <div class="sh-h"><h3>Ma commande</h3><button class="x" onclick="closeAll()">✕</button></div>
+  <div class="sh-b" id="cartB"></div>
+  <div class="sh-f" id="cartF"></div>
+</div>
+
+<div class="sheet" id="paySheet"><div class="grip"></div>
+  <div class="sh-h"><h3>Paiement</h3><button class="x" onclick="closeAll()">✕</button></div>
+  <div class="sh-b" id="payB"></div>
+  <div class="sh-f"><button class="btn gold" id="payBtn" onclick="paySim()">Payer <span id="payAmt">0,00 €</span></button><div class="demo">🔒 Paiement de démonstration — aucune vraie carte n'est débitée.</div></div>
+</div>
+
+<div class="sheet" id="okSheet"><div class="grip"></div>
+  <div class="sh-b" id="okB"></div>
+  <div class="sh-f"><button class="btn violet" onclick="resetOrder()">Nouvelle commande</button></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const CUR=v=>v.toFixed(2).replace('.',',')+' €';
+const IMG=k=>'/img/'+k+'.jpg';
+const ADD='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
+
+const SECTIONS=[
+ {id:'burgers',name:'Burgers',sub:'+2€ frites maison · +1€ boisson',items:[
+   {id:'burger-chef',n:'Burger du chef',d:'Steak haché, cheddar maturé, laitue, tomate, oignon caramélisé, sauce maison.',p:8.90,img:'burger-chef',tag:['Best-seller','best'],opt:'burger'},
+   {id:'double-bacon',n:'Double Bacon Burger',d:'Steak 220g, triple cheddar, bacon de dinde, oignons caramélisés, sauce maison.',p:10.50,img:'burger-chef',opt:'burger'},
+   {id:'chicken-crispy',n:'Chicken Crispy',d:'Poulet frit, cheddar, salade, oignons caramélisés, sauce maison.',p:8.90,img:'crispy-burger',opt:'burger'},
+   {id:'burger-mois',n:'Burger du mois',d:'Le burger aux ingrédients de saison, en édition limitée.',p:12.00,img:'burger-chef',tag:['Édition limitée','lim'],opt:'burger'},
+ ]},
+ {id:'sandwichs',name:'Sandwichs',sub:'+2€ frites maison · +1€ boisson',items:[
+   {id:'radical',n:'Le Radical',d:'110g de steak haché, cordon bleu maison, cheddar, crudités au choix.',p:9.90,img:'radical',tag:['L\'expérience','chef'],opt:'sandwich'},
+   {id:'californien',n:'Le Californien',d:'Steak haché 110g, cheddar, bacon de dinde, crudités au choix.',p:8.90,img:'californien',opt:'sandwich'},
+   {id:'tandoori',n:'Le Tandoori',d:'Poulet mariné tandoori, cheddar maturé, crudités au choix.',p:7.90,img:'tikka',opt:'sandwich'},
+ ]},
+ {id:'tacos',name:'Tacos',sub:'boisson incluse',items:[
+   {id:'tacos1',n:'Tacos 1 viande',d:'Cordon bleu, tenders, poulet tandoori ou viande hachée. Boisson incluse.',p:8.00,img:'tacos',opt:'tacos'},
+   {id:'tacos2',n:'Tacos 2 viandes',d:'Deux viandes au choix, sauce fromagère. Boisson incluse.',p:10.00,img:'tacos',tag:['Le +pris','best'],opt:'tacos'},
+   {id:'tacos3',n:'Tacos 3 viandes',d:'Trois viandes au choix, pour les grosses faims. Boisson incluse.',p:12.00,img:'tacos',opt:'tacos'},
+ ]},
+ {id:'sides',name:'Sides',sub:'',items:[
+   {id:'frites-cheddar',n:'Frites Cheddar Bacon',d:'Frites maison double cuisson, bacon de bœuf grillé, sauce cheddar maison.',p:4.00,img:'frites-cheddar',tag:['Nouveauté','new']},
+   {id:'frites',n:'Frites maison',d:'Double cuisson, croustillantes à souhait.',p:3.00,img:'frites-cheddar'},
+   {id:'tenders',n:'Tenders x3',d:'Tenders de poulet panés maison.',p:4.50,img:'tenders'},
+   {id:'mini-wrap',n:'Mini wrap',d:'Petit wrap gourmand.',p:3.00,img:'tacos'},
+   {id:'dessert',n:'Dessert du jour',d:'La douceur maison du moment.',p:3.00,img:'dessert'},
+   {id:'boisson',n:'Boisson 33cl',d:'Coca, Fanta, Oasis, Ice Tea…',p:2.00,img:'soda',opt:'boisson'},
+ ]},
+ {id:'menus',name:'Menus',sub:'',items:[
+   {id:'crousty',n:'Poulet Crousty Maison',d:'Poulet crousty, riz + boisson.',p:8.90,img:'tenders'},
+   {id:'etudiant',n:'Menu Étudiant',d:'Tacos 1 viande + frites + boisson.',p:10.00,img:'tacos'},
+   {id:'enfant',n:'Menu Enfant',d:'3 tenders + frites + boisson.',p:8.00,img:'tenders'},
+ ]},
+];
+
+const OPTIONS={
+ burger:[
+  {h:'Formule',type:'radio',req:'obligatoire',o:[{id:'seul',l:'Burger seul',x:0,sel:true},{id:'frites',l:'+ Frites maison',x:2.00},{id:'menu',l:'Menu : frites + boisson',x:3.00}]},
+  {h:'La sauce',type:'radio',req:'au choix',o:[{id:'maison',l:'Sauce maison',x:0,sel:true},{id:'algerienne',l:'Algérienne',x:0},{id:'bbq',l:'BBQ',x:0},{id:'samourai',l:'Samouraï',x:0},{id:'ketchup',l:'Ketchup',x:0}]},
+  {h:'Je retire…',type:'check',req:'facultatif',strike:true,o:[{id:'no-oignon',l:'Sans oignon',x:0},{id:'no-salade',l:'Sans salade',x:0}]},
+ ],
+ sandwich:[
+  {h:'Crudités',type:'radio',req:'au choix',o:[{id:'toutes',l:'Salade, tomate, oignon',x:0,sel:true},{id:'salade',l:'Salade seule',x:0},{id:'sans',l:'Sans crudités',x:0}]},
+  {h:'Formule',type:'radio',req:'obligatoire',o:[{id:'seul',l:'Sandwich seul',x:0,sel:true},{id:'frites',l:'+ Frites maison',x:2.00},{id:'menu',l:'Menu : frites + boisson',x:3.00}]},
+  {h:'La sauce',type:'radio',req:'au choix',o:[{id:'maison',l:'Sauce maison',x:0,sel:true},{id:'algerienne',l:'Algérienne',x:0},{id:'blanche',l:'Blanche',x:0},{id:'bbq',l:'BBQ',x:0}]},
+ ],
+ tacos:[
+  {h:'Gratiné ?',type:'radio',req:'au choix',o:[{id:'nature',l:'Nature',x:0,sel:true},{id:'cheddar',l:'Gratiné cheddar',x:2.00},{id:'chevre',l:'Gratiné chèvre-miel',x:2.00},{id:'raclette',l:'Gratiné raclette',x:2.00}]},
+  {h:'Sauce',type:'check',req:'1 à 2',o:[{id:'algerienne',l:'Algérienne',x:0},{id:'blanche',l:'Blanche',x:0},{id:'harissa',l:'Harissa',x:0},{id:'bbq',l:'BBQ',x:0},{id:'samourai',l:'Samouraï',x:0}]},
+  {h:'Boisson incluse',type:'radio',req:'au choix',o:[{id:'coca',l:'Coca',x:0,sel:true},{id:'fanta',l:'Fanta',x:0},{id:'oasis',l:'Oasis',x:0},{id:'icetea',l:'Ice Tea',x:0}]},
+ ],
+ boisson:[
+  {h:'Ton choix',type:'radio',req:'au choix',o:[{id:'coca',l:'Coca-Cola',x:0,sel:true},{id:'zero',l:'Coca Zero',x:0},{id:'fanta',l:'Fanta',x:0},{id:'oasis',l:'Oasis',x:0},{id:'icetea',l:'Ice Tea',x:0},{id:'eau',l:'Eau',x:0}]},
+ ],
+};
+
+/* render */
+const menuEl=document.getElementById('menu'),catsEl=document.getElementById('cats');
+SECTIONS.forEach(sec=>{
+  const chip=document.createElement('button');chip.className='cat';chip.dataset.t=sec.id;chip.textContent=sec.name;
+  chip.onclick=()=>document.getElementById(sec.id).scrollIntoView({behavior:'smooth',block:'start'});catsEl.appendChild(chip);
+  const s=document.createElement('section');s.id=sec.id;
+  s.innerHTML=`<div class="sec-h"><h2>${sec.name}</h2><span class="ln"></span>${sec.sub?`<small>${sec.sub}</small>`:''}</div>`;
+  sec.items.forEach(it=>s.appendChild(card(it)));menuEl.appendChild(s);
+});
+function card(it){
+  const el=document.createElement('div');el.className='item';el.id='c-'+it.id;
+  const tag=it.tag?`<span class="tagx ${it.tag[1]}">${it.tag[0]}</span>`:'';
+  const act=it.opt?`<button class="add" onclick="openItem('${it.id}')">Composer ${ADD}</button>`:`<button class="add" onclick="addSimple('${it.id}',this)">Ajouter ${ADD}</button>`;
+  el.innerHTML=`<img class="ph" src="${IMG(it.img)}" alt="${it.n}" loading="lazy">
+    <div class="info2"><div class="nm">${it.n} ${tag}</div><div class="dsc">${it.d}</div>
+    <div class="prow"><span class="price">${CUR(it.p)}</span><span id="ct-${it.id}">${act}</span></div></div>`;
+  return el;
+}
+function findItem(id){for(const s of SECTIONS){const f=s.items.find(i=>i.id===id);if(f)return f;}return null;}
+/* scroll spy */
+const chips=[...catsEl.children];if(chips[0])chips[0].classList.add('on');
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){chips.forEach(c=>{const on=c.dataset.t===e.target.id;c.classList.toggle('on',on);if(on)c.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});});}}),{rootMargin:'-25% 0px -60% 0px'});
+SECTIONS.forEach(s=>spy.observe(document.getElementById(s.id)));
+
+/* cart */
+let cart=[],curItem=null,curSel={};
+function addSimple(id,btn){const it=findItem(id);add({id,n:it.n,img:it.img,base:it.p,price:it.p,opts:[]});if(btn)fly(btn);bump(id);toast('Ajouté 🛒');}
+function bump(id){const it=findItem(id);if(!it||it.opt)return;const line=cart.find(c=>c.id===id&&!c.opts.length);const ct=document.getElementById('ct-'+id);if(!ct)return;
+  ct.innerHTML=line?`<div class="qty"><button onclick="stepId('${id}',-1)">−</button><span>${line.qty}</span><button onclick="stepId('${id}',1,this)">+</button></div>`:`<button class="add" onclick="addSimple('${id}',this)">Ajouter ${ADD}</button>`;}
+function stepId(id,d,btn){const line=cart.find(c=>c.id===id&&!c.opts.length);if(!line)return;line.qty+=d;if(line.qty<=0)cart=cart.filter(c=>c!==line);if(d>0&&btn)fly(btn);refresh();bump(id);}
+
+function openItem(id){curItem=findItem(id);curSel={};const gs=OPTIONS[curItem.opt]||[];
+  document.getElementById('isT').textContent=curItem.n;
+  document.getElementById('isB').innerHTML=`<img class="item-hero" src="${IMG(curItem.img)}" alt=""><p class="dsc" style="margin:-4px 0 14px">${curItem.d}</p>`+gs.map((g,gi)=>{
+    curSel[gi]=g.type==='radio'?(g.o.find(o=>o.sel)?.id??null):new Set();
+    return `<div class="og"><h4>${g.h} <span class="req">· ${g.req}</span></h4>`+g.o.map(o=>{
+      const on=g.type==='radio'&&o.sel?'sel':'';const mk=g.type==='radio'?`<span class="mk"></span>`:`<span class="mk sq">✓</span>`;
+      const xt=o.x>0?`<span class="xt">+${CUR(o.x)}</span>`:'';
+      return `<div class="opt ${on} ${g.strike?'strike':''}" data-g="${gi}" data-o="${o.id}" onclick="pick(${gi},'${o.id}','${g.type}')">${mk}<span class="lbl">${o.l}</span>${xt}</div>`;
+    }).join('')+`</div>`;}).join('');
+  updP();open('itemSheet');}
+function pick(gi,oid,type){const rows=[...document.querySelectorAll(`.opt[data-g="${gi}"]`)];
+  if(type==='radio'){curSel[gi]=oid;rows.forEach(r=>r.classList.toggle('sel',r.dataset.o===oid));}
+  else{const s=curSel[gi];s.has(oid)?s.delete(oid):s.add(oid);rows.forEach(r=>r.classList.toggle('sel',s.has(r.dataset.o)));}updP();}
+function collect(){const gs=OPTIONS[curItem.opt]||[];let ex=0;const lb=[];gs.forEach((g,gi)=>{if(g.type==='radio'){const o=g.o.find(x=>x.id===curSel[gi]);if(o){ex+=o.x;if(o.x>0||g.req!=='facultatif')lb.push(o.l);}}else{curSel[gi].forEach(id=>{const o=g.o.find(x=>x.id===id);if(o){ex+=o.x;lb.push((g.strike?'❌ ':'')+o.l);}});}});return{ex,lb};}
+function updP(){document.getElementById('isP').textContent=CUR(curItem.p+collect().ex);}
+function confirmOpts(){const{ex,lb}=collect();add({id:curItem.id,n:curItem.n,img:curItem.img,base:curItem.p,price:curItem.p+ex,opts:lb});closeAll();toast('Ajouté & personnalisé 🛒');}
+
+function add(line){const k=line.id+'|'+line.opts.join(',');const ex=cart.find(c=>(c.id+'|'+c.opts.join(','))===k);if(ex)ex.qty++;else cart.push({...line,uid:Date.now()+Math.random(),qty:1});refresh();}
+const count=()=>cart.reduce((a,c)=>a+c.qty,0),total=()=>cart.reduce((a,c)=>a+c.price*c.qty,0);
+function refresh(){const n=count(),t=total();document.getElementById('obC').textContent=n;document.getElementById('obN').textContent=n+' article'+(n>1?'s':'');document.getElementById('obT').textContent=CUR(t);document.getElementById('obar').classList.toggle('show',n>0);if(document.getElementById('cartSheet').classList.contains('show'))renderCart();}
+
+function openCart(){renderCart();open('cartSheet');}
+function renderCart(){const b=document.getElementById('cartB'),f=document.getElementById('cartF');
+  if(!cart.length){b.innerHTML=`<div class="empty"><div class="big">🛒</div>Ta commande est vide.</div>`;f.innerHTML='';return;}
+  b.innerHTML=cart.map(c=>`<div class="cl"><img src="${IMG(c.img)}" alt=""><div class="i"><div class="n">${c.n}</div>${c.opts.length?`<div class="o">${c.opts.join(' · ')}</div>`:''}<div class="p">${CUR(c.price)}</div></div><div class="qty"><button onclick="stepU('${c.uid}',-1)">−</button><span>${c.qty}</span><button onclick="stepU('${c.uid}',1)">+</button></div></div>`).join('');
+  const t=total();
+  f.innerHTML=`<div class="sum"><span>Sous-total</span><span>${CUR(t)}</span></div><div class="sum"><span>Retrait sur place</span><span>Gratuit</span></div><div class="sum t"><span>Total</span><span>${CUR(t)}</span></div>
+   <textarea class="note" id="note" rows="2" placeholder="Un petit mot pour le camion ? (allergie, sans oignon…)"></textarea>
+   <button class="btn violet" onclick="goPay()">Payer &amp; commander · ${CUR(t)}</button>`;}
+function stepU(uid,d){const c=cart.find(x=>x.uid==uid);if(!c)return;c.qty+=d;if(c.qty<=0)cart=cart.filter(x=>x!==c);refresh();if(!c.opts.length)bump(c.id);}
+
+let orderNote='';
+function goPay(){orderNote=(document.getElementById('note')||{}).value||'';const t=total();
+  document.getElementById('payAmt').textContent=CUR(t);
+  document.getElementById('payB').innerHTML=`
+    <div class="pay-sum"><span>À payer</span><span>${CUR(t)}</span></div>
+    <p class="pay-info">🛍️ Retrait chez <b>Le 100</b> · 1 Av. Marcel Dassault, Mérignac · prêt dans ~${window.__eta||15} min.</p>
+    <div class="pay-lbl">Mode de paiement</div>
+    <div class="payrow"><div class="cc">VISA</div><div class="m"><b>Carte •••• 4242</b><small>Dorian T. · exp 06/29</small></div><span class="ok">✓</span></div>
+    <div class="pay-or"><span>ou paiement express</span></div>
+    <div class="express">
+      <button class="xpay apple" onclick="paySim()"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.05 12.5c-.03-2.6 2.1-3.84 2.2-3.91-1.2-1.75-3.06-1.99-3.72-2.02-1.58-.16-3.09.93-3.89.93-.8 0-2.04-.91-3.36-.88-1.73.03-3.32.99-4.21 2.53-1.8 3.13-.46 7.75 1.29 10.29.85 1.24 1.87 2.63 3.2 2.58 1.28-.05 1.77-.83 3.32-.83 1.55 0 1.99.83 3.35.8 1.38-.02 2.26-1.26 3.11-2.51.98-1.44 1.38-2.84 1.4-2.91-.03-.01-2.69-1.03-2.72-4.08z"/><path d="M14.6 4.7c.71-.86 1.19-2.04 1.06-3.22-1.02.04-2.25.68-2.98 1.53-.66.76-1.24 1.97-1.08 3.12 1.13.09 2.29-.58 3-1.43z"/></svg> Pay</button>
+      <button class="xpay gpay" onclick="paySim()"><b style="color:#4285F4;font-size:18px">G</b> Pay</button>
+    </div>`;
+  closeSheet('cartSheet');setTimeout(()=>open('paySheet'),200);}
+function paySim(){const btn=document.getElementById('payBtn');btn.disabled=true;btn.textContent='Paiement…';
+  setTimeout(()=>sendOrder(true),1200);}
+
+async function sendOrder(paid){
+  const t=total();let number='#'+Math.floor(30+Math.random()*60),eta=window.__eta||15;
+  try{const r=await fetch('/api/orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({truck:'le100',name:'Dorian',note:orderNote,total:t,paid,items:cart.map(c=>({name:c.n,qty:c.qty,opts:c.opts,price:c.price}))})});if(r.ok){const j=await r.json();number=j.number;eta=j.eta||eta;}}catch(e){}
+  document.getElementById('okB').innerHTML=`<div class="confirm">
+    <div class="ck"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <h3>C'est payé, on prépare ! 🔥</h3><p>Ta commande part directement sur l'écran du camion.</p>
+    <div class="onum">Commande ${number}</div>
+    <div class="eta">⏱ Prête dans ~${eta} min · retrait sur place</div>
+    <div class="steps">
+      <div class="step on"><div class="d">✓</div>Payé</div>
+      <div class="step on"><div class="d">2</div>En prépa</div>
+      <div class="step"><div class="d">3</div>Prêt à retirer</div>
+    </div>
+    <p class="dsc">📍 1 Av. Marcel Dassault, Mérignac · on te fait signe quand c'est prêt. Pas de file d'attente 😎</p></div>`;
+  closeSheet('paySheet');setTimeout(()=>open('okSheet'),200);
+}
+function resetOrder(){cart=[];refresh();closeAll();SECTIONS.forEach(s=>s.items.forEach(i=>{if(!i.opt)bump(i.id);}));const b=document.getElementById('payBtn');b.disabled=false;toast('À la prochaine ! 🚚');}
+
+function open(id){document.getElementById('scrim').classList.add('show');document.getElementById(id).classList.add('show');document.body.style.overflow='hidden';}
+function closeSheet(id){document.getElementById(id).classList.remove('show');}
+function closeAll(){document.getElementById('scrim').classList.remove('show');['itemSheet','cartSheet','paySheet','okSheet'].forEach(closeSheet);document.body.style.overflow='';}
+let tT;function toast(m){const e=document.getElementById('toast');e.textContent=m;e.classList.add('show');clearTimeout(tT);tT=setTimeout(()=>e.classList.remove('show'),2000);}
+function fly(btn){const r=btn.getBoundingClientRect();const f=document.createElement('div');f.className='fly';f.textContent='+';f.style.left=r.left+r.width/2-13+'px';f.style.top=r.top+r.height/2-13+'px';document.body.appendChild(f);requestAnimationFrame(()=>{const ob=document.getElementById('obar').getBoundingClientRect();f.style.transform=`translate(${ob.left+24-r.left}px,${ob.top+10-r.top}px) scale(.4)`;f.style.opacity='0';});setTimeout(()=>f.remove(),600);}
+
+/* live wait time */
+fetch('/api/orders').then(r=>r.json()).then(j=>{window.__eta=j.eta;document.getElementById('waitPill').textContent='⏱ ~'+j.eta+' min';}).catch(()=>{});
+</script>
+</body>
+</html>
