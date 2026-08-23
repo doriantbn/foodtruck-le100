@@ -1,0 +1,20 @@
+{
+  "name": "foodtruck-app",
+  "version": "1.0.0",
+  "description": "Food Trucks — carte + menu Le 100 + écran camion",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "qrcode": "^1.5.4"
+  },
+  "optionalDependencies": {
+    "cloudflared": "^0.7.3"
+  }
+}
